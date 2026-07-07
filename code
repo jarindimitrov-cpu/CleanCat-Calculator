@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width,
+initial-scale=1.0,
+maximum-scale=1.0,
+user-scalable=no">
+
+<title>CleanCat Calculator</title>
+
+<style>
+
+html, body{
+    margin:0;
+    padding:0;
+    width:100%;
+    overflow-x:hidden;
+    touch-action:pan-y;
+    background:black;
+    color:white;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    padding:16px;
+    box-sizing:border-box;
+}
+
+h1{
+    text-align:center;
+    font-size:32px;
+    margin-bottom:22px;
+    font-weight:bold;
+}
+
+.window-box{
+    border:2px solid white;
+    border-radius:18px;
+    padding:18px;
+    margin-bottom:18px;
+}
+
+label{
+    display:block;
+    margin-top:14px;
+    margin-bottom:8px;
+    font-size:15px;
+    font-weight:bold;
+}
+
+input{
+    width:100%;
+    padding:18px;
+    border:2px solid white;
+    border-radius:16px;
+    background:black;
+    color:white;
+    font-size:18px;
+    box-sizing:border-box;
+    outline:none;
+
+    /* iPhone number pad */
+    inputmode:numeric;
+}
+
+button{
+    width:100%;
+    padding:18px;
+    margin-top:14px;
+    border:2px solid white;
+    border-radius:16px;
+    background:black;
+    color:white;
+    font-size:18px;
+    font-weight:bold;
+}
+
+#result{
+    border:2px solid white;
+    border-radius:18px;
+    padding:22px;
+    margin-top:20px;
+    font-size:19px;
+    line-height:1.8;
+}
+
+</style>
+</head>
+
+<body>
+
+<h1>CleanCat</h1>
+
+<div id="windows"></div>
+
+<button onclick="addWindow()">
++ Add Window
+</button>
+
+<button onclick="calculateTotal()">
+Calculate Total
+</button>
+
+<div id="result">
+Add windows to begin.
+</div>
+
+<script>
+
+let windowCount = 0;
+
+function addWindow(){
+
+    windowCount++;
+
+    const div = document.createElement("div");
+
+    div.className = "window-box";
+
+    div.innerHTML = `
+
+        <strong>Window ${windowCount}</strong>
+
+        <label>Height (m)</label>
+
+        <input
+        type="number"
+        inputmode="decimal"
+        pattern="[0-9]*"
+        class="height"
+        step="0.01"
+        placeholder="2.4">
+
+        <label>Width (m)</label>
+
+        <input
+        type="number"
+        inputmode="decimal"
+        pattern="[0-9]*"
+        class="width"
+        step="0.01"
+        placeholder="3.5">
+
+        <button onclick="this.parentElement.remove()">
+        Remove
+        </button>
+
+    `;
+
+    document.getElementById("windows")
+    .appendChild(div);
+}
+
+function calculateTotal(){
+
+    const heights =
+    document.querySelectorAll(".height");
+
+    const widths =
+    document.querySelectorAll(".width");
+
+    let totalArea = 0;
+
+    for(let i = 0; i < heights.length; i++){
+
+        const h =
+        parseFloat(heights[i].value);
+
+        const w =
+        parseFloat(widths[i].value);
+
+        if(h > 0 && w > 0){
+
+            totalArea += h * w;
+        }
+    }
+
+    if(totalArea <= 0){
+
+        document.getElementById("result")
+        .innerHTML =
+        "Please enter valid windows.";
+
+        return;
+    }
+
+    let category = "";
+    let price = 0;
+
+    if(totalArea <= 10){
+
+        category = "Small";
+        price = 35;
+
+    }
+
+    else if(totalArea <= 25){
+
+        category = "Standard";
+        price = 65;
+
+    }
+
+    else{
+
+        category = "Premium";
+
+        price =
+        95 + ((totalArea - 25) * 3);
+    }
+
+    document.getElementById("result")
+    .innerHTML = `
+
+        <strong>Total Area:</strong>
+        ${totalArea.toFixed(2)} m²
+
+        <br><br>
+
+        <strong>Package:</strong>
+        ${category}
+
+        <br><br>
+
+        <strong>Estimated Price:</strong>
+        €${price.toFixed(2)}
+
+    `;
+}
+
+addWindow();
+
+</script>
+
+</body>
+</html>
